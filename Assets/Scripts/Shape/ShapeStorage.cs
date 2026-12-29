@@ -8,11 +8,26 @@ public class ShapeStorage : MonoBehaviour
     
     void Start()
     {
+        _RequestNewShapes();   
+    }
+
+    void OnEnable()
+    {
+        GameEvents.RequestNewShapes += _RequestNewShapes;
+    }
+
+    void OnDisable()
+    {
+        GameEvents.RequestNewShapes -= _RequestNewShapes;
+    }
+
+    private void _RequestNewShapes()
+    {
         foreach (var shape in shapeList)
         {
             var shapeIndex = Random.Range(0, shapeDatas.Count);
-            shape.CreateShape(shapeDatas[shapeIndex]);
-        }    
+            shape.RequestNewShape(shapeDatas[shapeIndex]);
+        } 
     }
 
     public Shape GetCurrentSelectedShape()

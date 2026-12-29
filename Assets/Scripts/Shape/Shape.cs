@@ -36,11 +36,13 @@ IPointerDownHandler
     void OnEnable()
     {
         GameEvents.MoveShapeToStartPosition += _MoveShapeToStartPosition;
+        GameEvents.SetShapeInactive += SetShapeInactive;
     }
 
     void OnDisable()
     {
         GameEvents.MoveShapeToStartPosition -= _MoveShapeToStartPosition;
+        GameEvents.SetShapeInactive -= SetShapeInactive;
     }
 
     public bool IsOnStartPosition()
@@ -80,6 +82,17 @@ IPointerDownHandler
             }
         }
         _shapeActive = true;
+    }
+
+    private void SetShapeInactive()
+    {
+        if(IsOnStartPosition() == false && IsAnyOfShapeSquareActive())
+        {
+            foreach (var square in _currentShape)
+            {
+                square.gameObject.SetActive(false);
+            }
+        }
     }
 
     public void RequestNewShape(ShapeData shapeData)

@@ -16,8 +16,11 @@ public class Grid : MonoBehaviour
     private Vector2 _offset = new Vector2(0, 0);
     private List<GameObject> _gridSquares = new List<GameObject>();
     
+    private LineIndicator _lineIndicator;
+    
     void Start()
     {
+        _lineIndicator = GetComponent<LineIndicator>();
         CreateGrid();
     }
     void OnEnable() 
@@ -48,7 +51,7 @@ public class Grid : MonoBehaviour
                 gridObject.GetComponent<GridSquare>().SquareIndex = square_index;
                 gridObject.transform.SetParent(this.transform);
                 gridObject.transform.localScale = new Vector3(squareScale, squareScale, squareScale);
-                gridObject.GetComponent<GridSquare>().SetImage(square_index % 2 == 0);
+                gridObject.GetComponent<GridSquare>().SetImage(_lineIndicator.GetGridSquareIndex(square_index) % 2 == 0);
                 square_index++;
             }
         }
@@ -124,7 +127,24 @@ public class Grid : MonoBehaviour
                 _gridSquares[squareIndex].GetComponent<GridSquare>().PlaceShapeOnBoard();
             }
 
-            currentSelectedShape.DeactivateShape();
+            int shapeLeft = 0;
+            foreach (var shape in shapeStorage.shapeList)
+            {
+                if (shape.IsOnStartPosition() && shape.IsAnyOfShapeSquareActive())
+                {
+                    shapeLeft++;
+                }
+            }
+        
+            if(shapeLeft == 0)
+            {
+                GameEvents.RequestNewShapes();
+            }
+            else
+            {
+                GameEvents.SetShapeInactive();
+            }
+
         }
         else
         {
