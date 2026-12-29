@@ -1,8 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class Grid : MonoBehaviour
 {
+    public ShapeStorage shapeStorage;
     public int columns = 0;
     public int rows = 0;
     public float squaresGap = 0.1f;
@@ -17,6 +19,15 @@ public class Grid : MonoBehaviour
     void Start()
     {
         CreateGrid();
+    }
+    void OnEnable() 
+    {
+        GameEvents.CheckIfShapeCanBePlaced += _CheckIfShapeCanBePlaced;     
+    }
+
+    void OnDisable()
+    {
+        GameEvents.CheckIfShapeCanBePlaced -= _CheckIfShapeCanBePlaced;
     }
 
     private void CreateGrid()
@@ -87,4 +98,20 @@ public class Grid : MonoBehaviour
             column_number++;
         }
     }
+    
+    private void _CheckIfShapeCanBePlaced()
+    {
+        foreach (var square in _gridSquares)
+        {
+            var gridSquare = square.GetComponent<GridSquare>();
+            if(gridSquare.IsSquareAvailable() == true)
+            {
+                gridSquare.ActivateSquare();
+            }
+        }
+
+        shapeStorage.GetCurrentSelectedShape().DeactivateShape();
+    }
 }
+
+

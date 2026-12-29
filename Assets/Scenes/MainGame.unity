@@ -187,8 +187,8 @@ Canvas:
   m_GameObject: {fileID: 378069476}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 1920248893}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -946,6 +946,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad03801ecc0d5c94384fcdee224c1caf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid
+  shapeStorage: {fileID: 1112186892}
   columns: 9
   rows: 9
   squaresGap: 3
