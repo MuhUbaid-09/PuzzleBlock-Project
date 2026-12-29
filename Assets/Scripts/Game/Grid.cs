@@ -14,7 +14,6 @@ public class Grid : MonoBehaviour
     private Vector2 _offset = new Vector2(0, 0);
     private List<GameObject> _gridSquares = new List<GameObject>();
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         CreateGrid();
