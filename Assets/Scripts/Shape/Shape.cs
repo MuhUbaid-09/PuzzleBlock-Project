@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -11,6 +12,8 @@ IPointerDownHandler
 
     [HideInInspector]
     public ShapeData CurrentShapeData;
+
+    public int TotalSquareNumber {get; set;}
 
     private List<GameObject> _currentShape = new List<GameObject>();
     private Vector3 _shapeStartScale;
@@ -28,6 +31,16 @@ IPointerDownHandler
         _shapeDraggable = true;
         _startPosition = _transform.localPosition;
         _shapeActive = true;
+    }
+
+    void OnEnable()
+    {
+        GameEvents.MoveShapeToStartPosition += _MoveShapeToStartPosition;
+    }
+
+    void OnDisable()
+    {
+        GameEvents.MoveShapeToStartPosition -= _MoveShapeToStartPosition;
     }
 
     public bool IsOnStartPosition()
@@ -78,9 +91,9 @@ IPointerDownHandler
     public void CreateShape(ShapeData shapeData)
     {
         CurrentShapeData = shapeData;
-        var totalSquareNumber = GetNumberOfSquares(shapeData);
+        TotalSquareNumber = GetNumberOfSquares(shapeData);
 
-        while (_currentShape.Count <= totalSquareNumber)
+        while (_currentShape.Count <= TotalSquareNumber)
         {
             _currentShape.Add(Instantiate(squareShapeImage, transform) as GameObject);
         }
@@ -224,6 +237,11 @@ IPointerDownHandler
             }
         }
         return number;
+    }
+
+    private void _MoveShapeToStartPosition()
+    {
+        _transform.localPosition = _startPosition;
     }
 
     public void OnPointerClick(PointerEventData eventData)

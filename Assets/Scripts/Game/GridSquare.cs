@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,11 +20,6 @@ public class GridSquare : MonoBehaviour
         SquareOccupied = false;    
     }
 
-    public bool IsSquareAvailable()
-    {
-        return hoverImage.gameObject.activeSelf;
-    }
-
     public void ActivateSquare()
     {
         hoverImage.gameObject.SetActive(false);
@@ -39,17 +35,46 @@ public class GridSquare : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        hoverImage.gameObject.SetActive(true);
+        if(SquareOccupied == false)
+        {
+            Selected = true;
+            hoverImage.gameObject.SetActive(true);
+        }
+        else if(collision.GetComponent<ShapeSquare>() != null)
+        {
+            collision.GetComponent<ShapeSquare>().SetOccupied();
+        }
     }
 
     void OnTriggerStay2D(Collider2D collision)
     {
-        hoverImage.gameObject.SetActive(true);
+        Selected = true;
+        if(SquareOccupied == false)
+        {
+            hoverImage.gameObject.SetActive(true);
+        }
+        else if(collision.GetComponent<ShapeSquare>() != null)
+        {
+            collision.GetComponent<ShapeSquare>().SetOccupied();
+        }
     }
 
     void OnTriggerExit2D(Collider2D collision)
     {
-        hoverImage.gameObject.SetActive(false);
+        if(SquareOccupied == false)
+        {
+            Selected = false;
+            hoverImage.gameObject.SetActive(false);
+        }
+        else if(collision.GetComponent<ShapeSquare>() != null)
+        {
+            collision.GetComponent<ShapeSquare>().UnSetOccupied();
+        }
+    }
+
+    public void PlaceShapeOnBoard()
+    {
+        ActivateSquare();
     }
 }
  
