@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 [System.Serializable]
 public class BestScoreData
@@ -11,6 +10,7 @@ public class BestScoreData
 
 public class Scores : MonoBehaviour
 {
+    public SquareTextureData squareTextureData;
     public TextMeshProUGUI scoreText;
     private BestScoreData bestScore_ = new BestScoreData();
     private int currentScores_;
@@ -29,11 +29,14 @@ public class Scores : MonoBehaviour
     {
         bestScore_ = BinaryDataStream.Read<BestScoreData>(bestScoreKey_);
         yield return new WaitForEndOfFrame();
-        Debug.Log("Read Best Score: " + bestScore_.score);
+        GameEvents.UpdateBestScoreBar(currentScores_, bestScore_.score);
     }
 
     void Start() {
+        currentScores_ = 0;
         newBestScore_ = false;
+        squareTextureData.SetStartColor();
+        UpdateScoreText();
     }
 
     void OnEnable()
@@ -55,13 +58,26 @@ public class Scores : MonoBehaviour
         {
             newBestScore_ = true;
             bestScore_.score = currentScores_;
+
+            SaveBestScores(true);
         }
+
+        UpdateScoreText();
+        GameEvents.UpdateBestScoreBar(currentScores_, bestScore_.score);
         UpdateScoreText();
     }
 
     private void SaveBestScores(bool newBestScores)
     {
         BinaryDataStream.Save<BestScoreData>(bestScore_, bestScoreKey_);
+    }
+
+    private void UpdateSquareColor()
+    {
+        if(currentScores_ >= squareTextureData.tresholdVal)
+        {
+            squareTextureData.UpdateColor(currentScores_);
+        }
     }
 
     void UpdateScoreText()
