@@ -265,7 +265,7 @@ public class Grid : MonoBehaviour
 
         if(validShapes == 0)
         {
-            // GameEvents.GameOver(false);
+            GameEvents.GameOver(false);
             Debug.Log("GAME OVER!");
         }
     }
