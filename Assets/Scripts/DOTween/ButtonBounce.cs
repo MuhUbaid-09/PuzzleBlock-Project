@@ -17,6 +17,7 @@ public class ButtonBounce : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        AudioManager.Instance?.PlaySFXRandomPitch(AudioManager.Instance.buttonClickClip, 0.8f);
         bounceTween?.Kill();
         bounceTween = transform.DOScale(originalScale * pressedScale, duration)
                                .SetEase(Ease.OutQuad)

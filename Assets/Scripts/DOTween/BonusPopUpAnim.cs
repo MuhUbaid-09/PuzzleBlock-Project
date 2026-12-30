@@ -49,6 +49,8 @@ public class BonusPopupAnim : MonoBehaviour
         if (canvasGroup != null)
             canvasGroup.alpha = 1f;
 
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.bonusClip, 1f);
+
         animSequence = DOTween.Sequence().SetLink(gameObject);
 
         // 1. Pop in

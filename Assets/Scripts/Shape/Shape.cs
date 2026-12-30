@@ -268,6 +268,7 @@ IPointerDownHandler
     public void OnBeginDrag(PointerEventData eventData)
     {
         GetComponent<RectTransform>().localScale = shapeSelectedScale;
+        AudioManager.Instance?.PlaySFXRandomPitch(AudioManager.Instance.pickupClip, 0.7f);
     }
 
     public void OnDrag(PointerEventData eventData)

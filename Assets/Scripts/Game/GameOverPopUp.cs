@@ -57,7 +57,8 @@ public class GameOverPopUp : MonoBehaviour
         gameOverPopUp.SetActive(true);
         losePopUp.SetActive(!newBestScore);
         newbestScorePopUp.SetActive(newBestScore);
-
+        AudioClip endClip = newBestScore ? AudioManager.Instance?.newBestScoreClip : AudioManager.Instance?.gameOverClip;
+        AudioManager.Instance?.PlaySFX(endClip, 0.9f);
         PlayOpenAnimation(newBestScore);
     }
 

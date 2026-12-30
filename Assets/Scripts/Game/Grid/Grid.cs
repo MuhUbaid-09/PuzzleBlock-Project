@@ -194,9 +194,11 @@ public class Grid : MonoBehaviour
                 GameEvents.SetShapeInactive();
             }
             CheckIfAnyLineIsCompleted();
+            AudioManager.Instance?.PlaySFXRandomPitch(AudioManager.Instance.placeClip, 0.9f);
         }
         else
         {
+            AudioManager.Instance?.PlaySFX(AudioManager.Instance.invalidDropClip, 0.7f);
             GameEvents.MoveShapeToStartPosition();
         }
     }
@@ -363,6 +365,8 @@ public class Grid : MonoBehaviour
                 float shakeStrength = Mathf.Clamp(8f + (linesCompleted * 4f), 8f, 22f);
                 gridRect.DOShakeAnchorPos(0.22f, shakeStrength, 18);
             }
+            float comboPitch = Mathf.Clamp(1f + (linesCompleted - 1) * 0.1f, 1f, 1.4f);
+            AudioManager.Instance?.PlaySFX(AudioManager.Instance.lineClearClip, 1f, comboPitch);
         }
         
         return linesCompleted;
