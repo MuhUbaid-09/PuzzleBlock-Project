@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using Unity.VisualScripting;
 
 public class Grid : MonoBehaviour
 {
@@ -144,7 +145,7 @@ public class Grid : MonoBehaviour
             {
                 GameEvents.SetShapeInactive();
             }
-            CheckIfAnyLineIsCompletedLine();
+            CheckIfAnyLineIsCompleted();
         }
         else
         {
@@ -152,7 +153,7 @@ public class Grid : MonoBehaviour
         }
     }
 
-    private void CheckIfAnyLineIsCompletedLine()
+    private void CheckIfAnyLineIsCompleted()
     {
         List<int[]> lines = new List<int[]>();
 
@@ -174,6 +175,18 @@ public class Grid : MonoBehaviour
             lines.Add(data.ToArray());
         }
 
+        //squares
+        for (int square = 0; square < 9; square++)
+        {
+            List<int> data = new List<int>(9);
+            for (int index = 0; index < 9; index++)
+            {
+                data.Add(_lineIndicator.square_data[square, index]);
+            }
+
+            lines.Add(data.ToArray());
+        }
+
         var completedLines = CheckIfSquaresAreCompleted(lines);
 
         if(completedLines > 2)
@@ -181,7 +194,9 @@ public class Grid : MonoBehaviour
             //TODO: Play bonus Animation
         }
 
-        //TODO: Add Scores.
+        int totalScores = 10 * completedLines;
+        GameEvents.AddScores(totalScores);
+        CheckIfPlayerLost();
     }
 
     private int CheckIfSquaresAreCompleted(List<int[]> data)
@@ -232,6 +247,116 @@ public class Grid : MonoBehaviour
         }
         
         return linesCompleted;
+    }
+
+    private void CheckIfPlayerLost()
+    {
+        int validShapes = 0;
+
+        for (int index = 0; index < shapeStorage.shapeList.Count; index++)
+        {
+            var isShapeActive = shapeStorage.shapeList[index].IsAnyOfShapeSquareActive();
+            if(CheckIfShapeCanBePlacedOnGrid(shapeStorage.shapeList[index]) && isShapeActive)
+            {
+                shapeStorage.shapeList[index]?.ActivateShape();
+                validShapes++;
+            }
+        }
+
+        if(validShapes == 0)
+        {
+            // GameEvents.GameOver(false);
+            Debug.Log("GAME OVER!");
+        }
+    }
+
+    private bool CheckIfShapeCanBePlacedOnGrid(Shape currentShape)
+    {
+        ShapeData currentShapeData = currentShape.CurrentShapeData;
+        int shapeColumns = currentShapeData.columns;
+        int shapeRows = currentShapeData.rows;
+
+        //Stored all index of filled up squares
+        List<int> originalShapeFilledUpSquares = new List<int>();
+        int squareIndex = 0;
+
+        for (int rowIndex = 0; rowIndex < shapeRows; rowIndex++)
+        {
+            for (int columnIndex = 0; columnIndex < shapeColumns; columnIndex++)
+            {
+                if(currentShapeData.board[rowIndex].column[columnIndex])
+                {
+                    originalShapeFilledUpSquares.Add(squareIndex);
+                }
+
+                squareIndex++;
+            }
+        }
+
+        if(currentShape.TotalSquareNumber != originalShapeFilledUpSquares.Count)
+            Debug.LogError("Number of filled up squares are not the same as the original shape have.");
+        
+        var squareList = GetAllSquaresCombination(shapeColumns, shapeRows);
+
+        bool canBePlaced = false;
+        foreach (var number in squareList)
+        {
+            bool shapeCanBePlacedOnTheBoard = true;
+            foreach (var squareIndexToCheck in originalShapeFilledUpSquares)
+            {
+                var comp = _gridSquares[number[squareIndexToCheck]].GetComponent<GridSquare>();
+                if(comp.SquareOccupied)
+                {
+                    shapeCanBePlacedOnTheBoard = false;
+                }
+            }
+
+            if(shapeCanBePlacedOnTheBoard)
+            {
+                canBePlaced = true; 
+            }
+        }
+
+        return canBePlaced;
+    }
+
+    private List<int[]> GetAllSquaresCombination(int columns, int rows)
+    {
+        List<int[]> squareList = new List<int[]>();
+        int lastColumnIndex = 0;
+        int lastRowIndex = 0;
+
+        int safeIndex = 0;
+
+        while (lastRowIndex + (rows-1) < 9)
+        {
+            var rowData = new List<int>();
+            for (int row = lastRowIndex; row < lastRowIndex + rows; row++)
+            {
+                for (int column = lastColumnIndex; column < lastColumnIndex + columns; column++)
+                {
+                    rowData.Add(_lineIndicator.line_data[row, column]);
+                }
+            }
+
+            squareList.Add(rowData.ToArray());
+
+            lastColumnIndex++;
+
+            if(lastColumnIndex + (columns - 1) >= 9)
+            {
+                lastRowIndex++;
+                lastColumnIndex = 0;
+            }
+
+            safeIndex++;
+            if(safeIndex > 100)
+            {
+                break;
+            }
+        }
+
+        return squareList;
     }
 }
 
