@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa8e13fb6200e0547a65434e3a62eaac, type: 3}
-  m_Name: Shape 3
+  m_Name: S-1
   m_EditorClassIdentifier: Assembly-CSharp::ShapeData
   columns: 2
   rows: 3
   board:
   - column: 0100
-  - column: 0100
   - column: 0101
+  - column: 0001

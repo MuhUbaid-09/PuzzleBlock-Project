@@ -2636,14 +2636,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShapeStorage
   shapeDatas:
   - {fileID: 11400000, guid: 93827d074eaa7b943b97ee232f749546, type: 2}
-  - {fileID: 11400000, guid: c5590cee69b83334db45c5bbc92a7148, type: 2}
-  - {fileID: 11400000, guid: 392cd49afc977f04caba8f403f62f10a, type: 2}
+  - {fileID: 11400000, guid: 2cf347ecb89507949bf74df38552db21, type: 2}
   - {fileID: 11400000, guid: 2044bdcc5beb9a94886869a1a193673d, type: 2}
-  - {fileID: 11400000, guid: 01094ae4d51b76646a07c9dbc2054ae2, type: 2}
+  - {fileID: 11400000, guid: 9863be4abbc95f44da3a22228e8db3ab, type: 2}
+  - {fileID: 11400000, guid: 392cd49afc977f04caba8f403f62f10a, type: 2}
+  - {fileID: 11400000, guid: c9e344dc01c9a4f4993b36fce77e70b2, type: 2}
+  - {fileID: 11400000, guid: 31adf479d541a484a80abebbd7e9e7e8, type: 2}
+  - {fileID: 11400000, guid: d4655385f41cba840b48e04f7d7fd3b8, type: 2}
   - {fileID: 11400000, guid: 3f8ad22e618137a4485e192e4f750017, type: 2}
+  - {fileID: 11400000, guid: 0ffa603540545b14e8103d9e2314affe, type: 2}
+  - {fileID: 11400000, guid: c5590cee69b83334db45c5bbc92a7148, type: 2}
+  - {fileID: 11400000, guid: 1c6ac3a54b319cf42bff077066906251, type: 2}
+  - {fileID: 11400000, guid: 4a842f2a260d4eb4987121051adbdb99, type: 2}
+  - {fileID: 11400000, guid: eb520d502ead7ee48a31928cec3148a1, type: 2}
+  - {fileID: 11400000, guid: 01094ae4d51b76646a07c9dbc2054ae2, type: 2}
+  - {fileID: 11400000, guid: ce7452930c4034741930d71001b46459, type: 2}
   - {fileID: 11400000, guid: 9dfd17b596136d147abb41b6ad7e3f4c, type: 2}
-  - {fileID: 11400000, guid: c9e25564910115a4ca985bf491355ccb, type: 2}
   - {fileID: 11400000, guid: 2c66928576d4d9445a20ce2945aef93e, type: 2}
+  - {fileID: 11400000, guid: c9e25564910115a4ca985bf491355ccb, type: 2}
   shapeList:
   - {fileID: 1589126524}
   - {fileID: 1893079144}

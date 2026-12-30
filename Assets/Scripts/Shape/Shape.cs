@@ -8,7 +8,7 @@ IPointerDownHandler
 {
     public GameObject squareShapeImage;
     public Vector3 shapeSelectedScale;
-    public Vector2 offset = new Vector2(0, 500);
+    public Vector2 offset = new Vector2(0, 300);
 
     [HideInInspector]
     public ShapeData CurrentShapeData;
@@ -272,15 +272,18 @@ IPointerDownHandler
 
     public void OnDrag(PointerEventData eventData)
     {
-        _transform.anchorMin = new Vector2(0, 0);
-        _transform.anchorMax = new Vector2(0, 0);
-        _transform.pivot = new Vector2(0, 0);
+        RectTransform parentRect = _transform.parent as RectTransform;
+        if (parentRect == null) return;
 
         Vector2 pos;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvas.transform as RectTransform, 
-        eventData.position, Camera.main, out pos);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            parentRect,
+            eventData.position,
+            eventData.pressEventCamera,
+            out pos
+        );
 
-        transform.localPosition = pos + offset;
+        _transform.localPosition = pos + offset;
     }
 
     public void OnEndDrag(PointerEventData eventData)
