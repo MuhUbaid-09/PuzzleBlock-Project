@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using Unity.VisualScripting;
+using DG.Tweening;
+using UnityEngine.UI;
 
 public class Grid : MonoBehaviour
 {
@@ -161,6 +163,17 @@ public class Grid : MonoBehaviour
             foreach (var squareIndex in squareIndexes)
             {
                 _gridSquares[squareIndex].GetComponent<GridSquare>().PlaceShapeOnBoard(currentActiveSquareColor_);
+
+                foreach (var squareI in squareIndexes)
+                {
+                    var sq = _gridSquares[squareI];
+                    sq.GetComponent<GridSquare>().PlaceShapeOnBoard(currentActiveSquareColor_);
+
+                    // Placement impact punch (reset scale first so rapid drops never drift)
+                    sq.transform.DOKill(true);
+                    sq.transform.localScale = new Vector3(squareScale, squareScale, squareScale);
+                    sq.transform.DOPunchScale(new Vector3(0.12f, -0.09f, 0f), 0.16f, 6, 0.5f);
+                }
             }
 
             int shapeLeft = 0;
@@ -292,13 +305,38 @@ public class Grid : MonoBehaviour
             }
         }
 
+        HashSet<int> clearedIndexes = new HashSet<int>();
+
         foreach (var line in completedLines)
         {
             bool completed = false;
+            int waveStep = 0;
 
             foreach (var squareIndex in line)
             {
                 var comp = _gridSquares[squareIndex].GetComponent<GridSquare>();
+
+                if (clearedIndexes.Add(squareIndex))
+                {
+                    if (ClearedBlockPool.Instance == null)
+                    {
+                        Debug.LogWarning("ClearedBlockPool.Instance is null! Make sure ClearedBlockPool is active in the scene.");
+                    }
+                    else
+                    {
+                        Image img = comp.activeImage != null ? comp.activeImage : comp.GetComponent<Image>();
+
+                        ClearedBlockPool.Instance.SpawnScatterBlock(
+                            comp.transform.position,
+                            comp.transform.localScale,
+                            img != null ? img.sprite : null,
+                            img != null ? img.color : Color.white,
+                            waveStep * 0.025f
+                        );
+                        waveStep++;
+                    }
+                }
+
                 comp.Deactivate();
                 completed = true;
             }
@@ -309,9 +347,21 @@ public class Grid : MonoBehaviour
                 comp.ClearOccupied();
             }
 
-            if(completed)
+            if (completed)
             {
                 linesCompleted++;
+            }
+        }
+
+        // Micro-shake the board scaled by how many lines cleared at once
+        if (linesCompleted > 0)
+        {
+            RectTransform gridRect = GetComponent<RectTransform>();
+            if (gridRect != null)
+            {
+                gridRect.DOKill(true);
+                float shakeStrength = Mathf.Clamp(8f + (linesCompleted * 4f), 8f, 22f);
+                gridRect.DOShakeAnchorPos(0.22f, shakeStrength, 18);
             }
         }
         

@@ -11,7 +11,7 @@ public class PopInOnStart : MonoBehaviour
     [Header("Pop Out On Exit")]
     public float exitDuration = 0.3f;
     public float exitDelay = 0f;
-    public Ease exitEaseType = Ease.InBack; // Slight pull-back before shrinking to zero
+    public Ease exitEaseType = Ease.InBack;
 
     private Vector3 originalScale;
     private Tween popTween;
