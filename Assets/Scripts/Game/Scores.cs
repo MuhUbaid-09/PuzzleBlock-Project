@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using DG.Tweening;
+
 [System.Serializable]
 public class BestScoreData
 {
@@ -15,6 +17,8 @@ public class Scores : MonoBehaviour
     private BestScoreData bestScore_ = new BestScoreData();
     private int currentScores_;
     private bool newBestScore_ = false;
+    private int displayedScore_ = 0;
+    private Tween scoreTween_;
 
     private string bestScoreKey_ = "bsdat";
 
@@ -83,6 +87,18 @@ public class Scores : MonoBehaviour
 
     void UpdateScoreText()
     {
-        scoreText.text = currentScores_.ToString();
+        scoreTween_?.Kill();
+        int startScore = displayedScore_;
+        int targetScore = currentScores_;
+
+        scoreTween_ = DOVirtual.Int(startScore, targetScore, 0.3f, value =>
+        {
+            displayedScore_ = value;
+            scoreText.text = value.ToString();
+        }).SetEase(Ease.OutQuad).SetLink(gameObject);
+
+        // Subtle punch on the score number
+        scoreText.transform.DOKill(true);
+        scoreText.transform.DOPunchScale(new Vector3(0.15f, 0.15f, 0f), 0.18f, 6, 0.5f);
     }
 }

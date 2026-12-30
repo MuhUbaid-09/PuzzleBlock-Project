@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3824723291735060957}
   - component: {fileID: 7465893120251982104}
+  - component: {fileID: 5042065840981843448}
   m_Layer: 5
   m_Name: Bonus
   m_TagString: Untagged
@@ -52,6 +53,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bonus
   color: 1
+--- !u!114 &5042065840981843448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 591061299877240303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81d4b4468a39a1c409594fa9604f765f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BonusPopupAnim
+  popInDuration: 0.28
+  popInEase: 27
+  tiltPunchAngle: 8
+  punchDuration: 0.25
+  holdDuration: 0.65
+  driftUpDistance: 110
+  exitDuration: 0.3
+  exitEase: 26
+  disableOnComplete: 1
 --- !u!1 &5105410635663012989
 GameObject:
   m_ObjectHideFlags: 0
