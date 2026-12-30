@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cacffb6280c3244cbc4e7fae68e892a, type: 3}
   m_Name: Active SquareTexture Data
   m_EditorClassIdentifier: Assembly-CSharp::SquareTextureData
-  tresholdVal: 100
+  tresholdVal: 10
   activeTextureSquares:
   - texture: {fileID: 21300000, guid: 35a743fb2befedf4686c3a8333ff6839, type: 3}
     squareColor: 1
@@ -24,10 +24,6 @@ MonoBehaviour:
     squareColor: 4
   - texture: {fileID: 21300000, guid: 0045259295b3a214b821698f18aadc66, type: 3}
     squareColor: 5
-  - texture: {fileID: 21300000, guid: f4113a88783ee8b4e85cce70e95c53c4, type: 3}
-    squareColor: 6
   - texture: {fileID: 21300000, guid: afcfce44e8fbf9448a9a47693fde0f4d, type: 3}
     squareColor: 7
-  - texture: {fileID: 21300000, guid: e4df0d0c748ca0e4681226623236c486, type: 3}
-    squareColor: 8
   currentColor: 1

@@ -22,16 +22,13 @@ public class Grid : MonoBehaviour
 
     private Config.SquareColor currentActiveSquareColor_ = Config.SquareColor.NotSet;
     
+    private List<Config.SquareColor> colorsInTheGrid_ = new List<Config.SquareColor>();
+
     void Start()
     {
         _lineIndicator = GetComponent<LineIndicator>();
         CreateGrid();
         currentActiveSquareColor_ = squareTextureData.activeTextureSquares[0].squareColor;
-    }
-
-    private void OnUpdateSquareColor(Config.SquareColor color)
-    {
-        currentActiveSquareColor_ = color;
     }
 
     void OnEnable() 
@@ -44,6 +41,30 @@ public class Grid : MonoBehaviour
     {
         GameEvents.CheckIfShapeCanBePlaced -= _CheckIfShapeCanBePlaced;
         GameEvents.UpdateSquareColor -= OnUpdateSquareColor;
+    }
+
+    private void OnUpdateSquareColor(Config.SquareColor color)
+    {
+        currentActiveSquareColor_ = color;
+    }
+
+    private List<Config.SquareColor> GetAllSquareColorsInTheGrid()
+    {
+        var colors = new List<Config.SquareColor>();
+        foreach (var square in _gridSquares)
+        {
+            var gridSquare = square.GetComponent<GridSquare>();
+            if(gridSquare.SquareOccupied)
+            {
+                var color = gridSquare.GetCurrentColor();
+                if(colors.Contains(color) == false)
+                {
+                    colors.Add(color);
+                }
+            }
+        }
+
+        return colors;
     }
 
     private void CreateGrid()
@@ -199,6 +220,9 @@ public class Grid : MonoBehaviour
             lines.Add(data.ToArray());
         }
 
+        //This line needs to becalled before CheckSquares...Completed
+        colorsInTheGrid_ = GetAllSquareColorsInTheGrid(); 
+
         var completedLines = CheckIfSquaresAreCompleted(lines);
 
         if(completedLines >= 2)
@@ -207,8 +231,39 @@ public class Grid : MonoBehaviour
         }
 
         int totalScores = 10 * completedLines;
-        GameEvents.AddScores(totalScores);
+        var bonusScores = ShouldPlayColorBonusAnimation();
+        GameEvents.AddScores(totalScores + bonusScores);
         CheckIfPlayerLost();
+    }
+
+    private int ShouldPlayColorBonusAnimation()
+    {
+        var colorsInTheGridAfterLineRemoved = GetAllSquareColorsInTheGrid();
+        Config.SquareColor colorToPlayBonusFor = Config.SquareColor.NotSet;
+
+        foreach (var squareColor in colorsInTheGrid_)
+        {
+            if(colorsInTheGridAfterLineRemoved.Contains(squareColor) == false)
+            {
+                colorToPlayBonusFor = squareColor;   
+            }
+        }
+
+        if(colorToPlayBonusFor == Config.SquareColor.NotSet)
+        {
+            Debug.Log("Cannot find Color for Bonus");
+            return 0;
+        }
+
+        //Should never play bonus for the current color
+        if(colorToPlayBonusFor == currentActiveSquareColor_)
+        {
+            return 0;
+        }
+
+        GameEvents.ShowBonusScreen(colorToPlayBonusFor);
+
+        return 50;
     }
 
     private int CheckIfSquaresAreCompleted(List<int[]> data)

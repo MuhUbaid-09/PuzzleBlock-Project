@@ -13,7 +13,7 @@ public class SquareTextureData : ScriptableObject
     }
 
     public int tresholdVal = 10;
-    private const int StartTresholdVal = 10;
+    private const int StartTresholdVal = 100;
     public List<TextureData> activeTextureSquares;
 
     public Config.SquareColor currentColor;
