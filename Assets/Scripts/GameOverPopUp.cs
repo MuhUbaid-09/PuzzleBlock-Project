@@ -19,7 +19,7 @@ public class GameOverPopUp : MonoBehaviour
 
     void OnDisable()
     {
-       GameEvents.GameOver += _GameOver;
+       GameEvents.GameOver -= _GameOver;
     }
 
     
