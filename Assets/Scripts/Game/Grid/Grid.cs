@@ -13,25 +13,37 @@ public class Grid : MonoBehaviour
     public Vector2 startPosition = new Vector2(0, 0);
     public float squareScale = 0.5f;
     public float everySquareOffset = 0;
+    public SquareTextureData squareTextureData;
 
     private Vector2 _offset = new Vector2(0, 0);
     private List<GameObject> _gridSquares = new List<GameObject>();
     
     private LineIndicator _lineIndicator;
+
+    private Config.SquareColor currentActiveSquareColor_ = Config.SquareColor.NotSet;
     
     void Start()
     {
         _lineIndicator = GetComponent<LineIndicator>();
         CreateGrid();
+        currentActiveSquareColor_ = squareTextureData.activeTextureSquares[0].squareColor;
     }
+
+    private void OnUpdateSquareColor(Config.SquareColor color)
+    {
+        currentActiveSquareColor_ = color;
+    }
+
     void OnEnable() 
     {
         GameEvents.CheckIfShapeCanBePlaced += _CheckIfShapeCanBePlaced;     
+        GameEvents.UpdateSquareColor += OnUpdateSquareColor;
     }
 
     void OnDisable()
     {
         GameEvents.CheckIfShapeCanBePlaced -= _CheckIfShapeCanBePlaced;
+        GameEvents.UpdateSquareColor -= OnUpdateSquareColor;
     }
 
     private void CreateGrid()
@@ -125,7 +137,7 @@ public class Grid : MonoBehaviour
         {
             foreach (var squareIndex in squareIndexes)
             {
-                _gridSquares[squareIndex].GetComponent<GridSquare>().PlaceShapeOnBoard();
+                _gridSquares[squareIndex].GetComponent<GridSquare>().PlaceShapeOnBoard(currentActiveSquareColor_);
             }
 
             int shapeLeft = 0;
@@ -189,9 +201,9 @@ public class Grid : MonoBehaviour
 
         var completedLines = CheckIfSquaresAreCompleted(lines);
 
-        if(completedLines > 2)
+        if(completedLines >= 2)
         {
-            //TODO: Play bonus Animation
+            GameEvents.ShowCongratulationsWriting();
         }
 
         int totalScores = 10 * completedLines;

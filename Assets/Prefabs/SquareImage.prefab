@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1645921007446876523}
   - component: {fileID: 520747029372020784}
   - component: {fileID: 3068667316418778794}
+  - component: {fileID: 8456183814924680473}
   - component: {fileID: 2816693013678818597}
   - component: {fileID: 3631192446400740463}
   - component: {fileID: 1707167893628220439}
@@ -79,6 +80,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8456183814924680473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847028422427942240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a2ed0143d50202478aa15c30a28cb00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveSquareImageSelector
+  squareTextureData: {fileID: 11400000, guid: 40d71f65005c8bf4ba0e092e39a38fd2, type: 2}
+  updateImageOnReachedThreshold: 1
 --- !u!114 &2816693013678818597
 MonoBehaviour:
   m_ObjectHideFlags: 0
