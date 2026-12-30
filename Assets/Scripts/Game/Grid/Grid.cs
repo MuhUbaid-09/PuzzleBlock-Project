@@ -35,12 +35,14 @@ public class Grid : MonoBehaviour
     {
         GameEvents.CheckIfShapeCanBePlaced += _CheckIfShapeCanBePlaced;     
         GameEvents.UpdateSquareColor += OnUpdateSquareColor;
+        GameEvents.CheckIfPlayerLost += CheckIfPlayerLost;
     }
 
     void OnDisable()
     {
         GameEvents.CheckIfShapeCanBePlaced -= _CheckIfShapeCanBePlaced;
         GameEvents.UpdateSquareColor -= OnUpdateSquareColor;
+        GameEvents.CheckIfPlayerLost -= CheckIfPlayerLost;
     }
 
     private void OnUpdateSquareColor(Config.SquareColor color)
@@ -233,7 +235,7 @@ public class Grid : MonoBehaviour
         int totalScores = 10 * completedLines;
         var bonusScores = ShouldPlayColorBonusAnimation();
         GameEvents.AddScores(totalScores + bonusScores);
-        CheckIfPlayerLost();
+        GameEvents.CheckIfPlayerLost();
     }
 
     private int ShouldPlayColorBonusAnimation()
